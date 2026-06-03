@@ -1,0 +1,160 @@
+<div class="container-fluid py-4">
+
+    <!-- Search Bar -->
+
+    <div class="row justify-content-center mb-4 search-container">
+
+        <div class="col-lg-8 col-md-10">
+
+            <mat-form-field
+                appearance="outline"
+                class="w-100">
+
+                <mat-label>
+                    Search Motorcycles
+                </mat-label>
+
+                <mat-icon matPrefix>
+                    search
+                </mat-icon>
+
+                <input
+                    matInput
+                    [formControl]="searchControl"
+                    [matAutocomplete]="auto"
+                    placeholder="Search by model, brand or category">
+
+            </mat-form-field>
+
+            <mat-autocomplete
+                #auto="matAutocomplete">
+
+                <mat-option
+                    *ngFor="let bike of (suggestions$ | async)"
+                    [value]="bike.name"
+                    (onSelectionChange)="openDetails(bike.id, $event)">
+
+                    <div class="search-result">
+
+                        <img
+                            [src]="bike.imageUrl"
+                            [alt]="bike.name"
+                            class="search-image">
+
+                        <div class="search-info">
+
+                            <div class="search-title">
+
+                                {{ bike.name }}
+
+                            </div>
+
+                            <small>
+
+                                {{ bike.brandName }}
+                                •
+                                {{ bike.categoryName }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </mat-option>
+
+            </mat-autocomplete>
+
+        </div>
+
+    </div>
+
+    <!-- Tabs -->
+
+    <mat-tab-group [selectedIndex]="selectedTabIndex">
+
+        <!-- Brands -->
+
+        <mat-tab label="Search By Brand">
+
+            <div class="row mt-4">
+
+                <div
+                    class="col-xl-3 col-lg-3 col-md-4 col-sm-6 mb-4"
+                    *ngFor="let brand of (brands$ | async)">
+
+                    <mat-card
+                        class="brand-card"
+                        (click)="navigateToBrand(brand.id)">
+
+                        <div class="image-container">
+
+                            <img
+                                [src]="brand.imageUrl"
+                                [alt]="brand.name">
+
+                        </div>
+
+                        <mat-card-content>
+
+                            <h5 class="brand-name">
+
+                                {{ brand.name }}
+
+                            </h5>
+
+                        </mat-card-content>
+
+                    </mat-card>
+
+                </div>
+
+            </div>
+
+        </mat-tab>
+
+        <!-- Categories -->
+
+        <mat-tab label="Search By Category">
+
+            <div class="row mt-4">
+
+                <div
+                    class="col-xl-3 col-lg-3 col-md-4 col-sm-6 mb-4"
+                    *ngFor="let category of (categories$ | async)">
+
+                    <mat-card
+                        class="category-card"
+                        (click)="navigateToCategory(category.id)">
+
+                        <mat-card-content>
+
+                            <div class="category-content">
+
+                                <mat-icon class="category-icon">
+
+                                    {{ category.icon }}
+
+                                </mat-icon>
+
+                                <h5>
+
+                                    {{ category.name }}
+
+                                </h5>
+
+                            </div>
+
+                        </mat-card-content>
+
+                    </mat-card>
+
+                </div>
+
+            </div>
+
+        </mat-tab>
+
+    </mat-tab-group>
+
+</div>

@@ -1,0 +1,200 @@
+<div
+    class="container py-4"
+    *ngIf="motorcycle$ | async as bike">
+
+    <!-- Header -->
+
+    <div class="details-header">
+
+        <button
+            mat-icon-button
+            class="back-button"
+            (click)="goBack()">
+
+            <mat-icon (click) = "goBack()">
+                arrow_back
+            </mat-icon>
+
+        </button>
+
+        <div class="title-section">
+
+            <h1>
+                {{ bike.name }}
+            </h1>
+
+            <h5 class="brand-name">
+                {{ bike.brandName }}
+            </h5>
+
+        </div>
+
+    </div>
+
+    <!-- Main Section -->
+
+    <div class="row mt-4 align-items-center">
+
+        <!-- Image -->
+
+        <div class="col-lg-5 mb-4">
+
+            <img
+                [src]="bike.imageUrl"
+                [alt]="bike.name"
+                class="bike-image">
+
+        </div>
+
+        <!-- Details -->
+
+        <div class="col-lg-7">
+
+            <div class="bike-info">
+
+                <span class="category-badge">
+
+                    {{ bike.categoryName }}
+
+                </span>
+
+                <h2 class="price">
+
+                    ₹ {{ bike.price | number }}
+
+                </h2>
+
+                <p class="description">
+
+                    {{ bike.description }}
+
+                </p>
+
+                <button
+                    mat-raised-button
+                    color="primary"
+                    class="book-btn">
+
+                    Book Test Ride
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Specifications -->
+
+    <div class="mt-5">
+
+        <h3 class="section-title">
+
+            Specifications
+
+        </h3>
+
+        <div class="spec-grid">
+
+            <mat-card class="spec-card">
+
+                <mat-card-content>
+
+                    <h4>Engine</h4>
+
+                    <p>
+
+                        {{ bike.engineCc }} cc
+
+                    </p>
+
+                </mat-card-content>
+
+            </mat-card>
+
+            <mat-card class="spec-card">
+
+                <mat-card-content>
+
+                    <h4>Mileage</h4>
+
+                    <p>
+
+                        {{ bike.mileage }} km/l
+
+                    </p>
+
+                </mat-card-content>
+
+            </mat-card>
+
+            <mat-card class="spec-card">
+
+                <mat-card-content>
+
+                    <h4>Top Speed</h4>
+
+                    <p>
+
+                        {{ bike.topSpeed }} km/h
+
+                    </p>
+
+                </mat-card-content>
+
+            </mat-card>
+
+            <mat-card class="spec-card">
+
+                <mat-card-content>
+
+                    <h4>Fuel Tank</h4>
+
+                    <p>
+
+                        {{ bike.fuelTankCapacity }} L
+
+                    </p>
+
+                </mat-card-content>
+
+            </mat-card>
+
+            <mat-card class="spec-card">
+
+                <mat-card-content>
+
+                    <h4>Weight</h4>
+
+                    <p>
+
+                        {{ bike.weightKg }} kg
+
+                    </p>
+
+                </mat-card-content>
+
+            </mat-card>
+
+            <mat-card class="spec-card">
+
+                <mat-card-content>
+
+                    <h4>Launch Year</h4>
+
+                    <p>
+
+                        {{ bike.launchYear }}
+
+                    </p>
+
+                </mat-card-content>
+
+            </mat-card>
+
+        </div>
+
+    </div>
+
+</div>
