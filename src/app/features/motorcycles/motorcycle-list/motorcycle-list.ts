@@ -61,7 +61,7 @@ viewDetails(id: number, navigateObj : any): void {
 
 goBack(): void {
   this.router.navigate(
-    ['/'],
+    ['/home'],
     {
       queryParams: {
         tab: this.isBrandView ? 'brand' : 'category'

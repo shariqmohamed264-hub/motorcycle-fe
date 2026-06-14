@@ -13,6 +13,7 @@ import { debounceTime, distinctUntilChanged, Observable, of, switchMap } from 'r
 import { ActivatedRoute, Router } from '@angular/router';
 import { MotorcycleService } from '../../core/services/motorcycle.service';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
   selector: 'app-home',
@@ -24,7 +25,8 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
   MatIconModule,
   AsyncPipe,
   MatAutocompleteModule,
-  ReactiveFormsModule],
+  ReactiveFormsModule,
+  MatMenuModule],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -64,12 +66,19 @@ export class Home implements OnInit {
   brands$ = this.brandService.getBrands();
   categories$ = this.categoryService.getCategories();
   selectedTabIndex = 0;
+  userName = '';
+  role = '';
 
 ngOnInit() {
   this.route.queryParamMap.subscribe(params => {
     this.selectedTabIndex =
       params.get('tab') === 'category' ? 1 : 0;
   });
+  this.userName =
+    localStorage.getItem('userName') ?? '';
+
+  this.role =
+    localStorage.getItem('role') ?? '';
 }
 
   navigateToBrand(id: number) {
@@ -113,6 +122,13 @@ openDetails(
     }
   );
 
+}
+
+logout(): void {
+
+  localStorage.removeItem('token');
+
+  this.router.navigate(['/']);
 }
 
 }

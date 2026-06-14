@@ -1,0 +1,72 @@
+<div class="dialog-overlay">
+
+    <div class="dialog-container">
+
+        <div class="dialog-header">
+
+            <h2>
+
+                Book Test Ride
+
+            </h2>
+
+        </div>
+
+        <form
+            [formGroup]="bookRideForm">
+
+            <mat-form-field
+                appearance="outline"
+                class="w-100">
+
+                <mat-label>
+
+                    Booking Date & Time
+
+                </mat-label>
+
+                <input
+                    matInput
+                    type="datetime-local"
+                    formControlName="bookingDate">
+
+                <mat-error
+                    *ngIf="
+                    bookRideForm
+                      .get('bookingDate')
+                      ?.hasError(
+                        'required'
+                      )">
+
+                    Booking date is required
+
+                </mat-error>
+
+            </mat-form-field>
+
+        </form>
+
+        <div class="dialog-actions">
+
+            <button
+                mat-stroked-button
+                (click)="cancel()">
+
+                Cancel
+
+            </button>
+
+            <button
+                mat-raised-button
+                color="primary"
+                (click)="bookRide()">
+
+                Book Ride
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

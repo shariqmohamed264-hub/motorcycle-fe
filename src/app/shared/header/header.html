@@ -1,0 +1,55 @@
+<div class="top-header">
+
+    <div
+        class="app-section">
+
+        <mat-icon class="app-logo">
+            two_wheeler
+        </mat-icon>
+
+        <span class="app-title">
+            Motorcycle Hub
+        </span>
+
+    </div>
+
+    <div class="user-section">
+
+        <span class="user-name">
+
+            Welcome,
+            {{ userName }}
+
+        </span>
+
+        <button
+            mat-icon-button
+            [matMenuTriggerFor]="profileMenu">
+
+            <mat-icon class="profile-icon">
+                account_circle
+            </mat-icon>
+
+        </button>
+
+        <mat-menu #profileMenu="matMenu">
+
+            <button
+                mat-menu-item
+                (click)="logout()">
+
+                <mat-icon>
+                    logout
+                </mat-icon>
+
+                <span>
+                    Logout
+                </span>
+
+            </button>
+
+        </mat-menu>
+
+    </div>
+
+</div>
