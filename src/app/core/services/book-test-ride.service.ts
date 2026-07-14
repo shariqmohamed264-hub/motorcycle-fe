@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 import { Observable } from 'rxjs';
+import { environment } from "../../../environments/environment";
 
 
 @Injectable({
@@ -18,7 +19,7 @@ export class TestRideService {
 
     return this.http.post<void>(
 
-      'https://localhost:7036/api/testRide/bookTestRide',
+      `${environment.apiBaseUrl}/testRide/bookTestRide`,
 
       request
 

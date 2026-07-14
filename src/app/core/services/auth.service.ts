@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
-import { jwtDecode } from 'jwt-decode';
+import { environment } from "../../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ export class AuthService {
   private http = inject(HttpClient);
 
   login(request: any) {
-    const apiUrl = 'https://localhost:7036/api/auth/login';
+    const apiUrl = `${environment.apiBaseUrl}/auth/login`;
     return this.http.post<any>(
       apiUrl,
       request
@@ -18,7 +18,7 @@ export class AuthService {
   }
 
   register(request: any) {
-    const apiUrl = 'https://localhost:7036/api/auth/register';
+    const apiUrl = `${environment.apiBaseUrl}/auth/register`;
     return this.http.post(
       apiUrl,
       request

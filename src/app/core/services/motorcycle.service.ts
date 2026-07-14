@@ -1,6 +1,7 @@
 import { Injectable,inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from "../../../environments/environment";
 
 @Injectable({
   providedIn: 'root',
@@ -9,7 +10,7 @@ export class MotorcycleService {
     private http = inject(HttpClient); 
 
   getMotorcyclesByBrand(brandId : any): Observable<any> {
-    let apiUrl = 'https://localhost:7036/api/motorcycle/getByBrand';
+    let apiUrl = `${environment.apiBaseUrl}/motorcycle/getByBrand`;
     return this.http.get<any>(apiUrl,
         {
       params: {
@@ -19,7 +20,7 @@ export class MotorcycleService {
   }
 
   getMotorcyclesByCategory(categoryId : any): Observable<any> {
-    let apiUrl = 'https://localhost:7036/api/motorcycle/getByCategory';
+    let apiUrl = `${environment.apiBaseUrl}/motorcycle/getByCategory`;
     return this.http.get<any>(apiUrl,
         {
       params: {
@@ -29,7 +30,7 @@ export class MotorcycleService {
   }
 
   getMotorcycleDetails(id : any): Observable<any> {
-    let apiUrl = 'https://localhost:7036/api/motorcycle/getDetails';
+    let apiUrl = `${environment.apiBaseUrl}/motorcycle/getDetails`;
     return this.http.get<any>(apiUrl,
         {
       params: {
@@ -39,7 +40,7 @@ export class MotorcycleService {
   }
 
   search(keyword : any): Observable<any> {
-    let apiUrl = 'https://localhost:7036/api/motorcycle/search';
+    let apiUrl = `${environment.apiBaseUrl}/motorcycle/search`;
     return this.http.get<any>(apiUrl,
         {
       params: {
