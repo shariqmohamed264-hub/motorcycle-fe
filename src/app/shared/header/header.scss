@@ -1,0 +1,53 @@
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 24px;
+
+    background: white;
+
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.08);
+
+    margin-bottom: 20px;
+}
+
+.app-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    cursor: pointer;
+}
+
+.app-logo {
+    color: #1976d2;
+
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+}
+
+.app-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+
+    color: #1976d2;
+}
+
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-name {
+    font-weight: 500;
+}
+
+.profile-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+}
